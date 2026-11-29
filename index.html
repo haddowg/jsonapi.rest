@@ -1017,7 +1017,7 @@ table.compare {
       <div class="layer-node keystone reveal">
         <span class="who">The contract</span>
         <h3>One OpenAPI 3.1 document</h3>
-        <p>Generated and hosted by your backend, detailed, exact and customisable — the single source of truth for everything above it. And “conformance-tested” is a mechanism, not a slogan: in CI, every implementation fetches real responses from a full example API and validates them against the document’s own schemas. The same assertion ships in each testing kit, so your app can hold itself to its contract too.</p>
+        <p>Generated and hosted by your backend, detailed, exact and customisable — the single source of truth for everything above it. And “conformance-tested” is a mechanism, not a slogan: in CI, every implementation fetches real responses from a full example API and validates them against the document’s own schemas. The same assertion ships in the Symfony and Laravel testing kits, so your app can hold itself to its contract too.</p>
       </div>
 
       <div class="stack-join reveal"><span>generates a client — optional from here up</span></div>
@@ -1084,6 +1084,7 @@ table.compare {
         <li><strong>PSR-7 &amp; PSR-15 throughout</strong> — a middleware suite for the whole request lifecycle, whatever your framework</li>
         <li><strong>First-class profiles</strong> — JSON:API profiles built in, not bolted on</li>
         <li><strong>Atomic Operations extension</strong> — batch many writes into one request, applied all-or-nothing</li>
+        <li><strong>OAuth scopes per operation</strong> — each operation declares the scopes it needs, enforced on every request and published in the contract</li>
       </ul>
       <div class="pill-row reveal"><span class="pill">PHP 8.3–8.5</span><span class="pill">framework-agnostic</span><span class="pill">MIT</span></div>
       <p class="sec-links reveal"><a href="https://haddowg.github.io/json-api/" target="_blank" rel="noopener">Read the docs →</a><a href="https://github.com/haddowg/json-api" target="_blank" rel="noopener">GitHub →</a></p>
@@ -1133,10 +1134,10 @@ table.compare {
         <div><span class="m del">DEL</span><span class="u">/albums/{id}</span></div>
       </div>
       <ul class="feat reveal">
-        <li><strong>Zero-handler CRUD</strong> — a <code style="font-family:var(--mono);font-size:.85em">DataProvider</code>/<code style="font-family:var(--mono);font-size:.85em">DataPersister</code> SPI with a reference Doctrine ORM implementation</li>
+        <li><strong>Zero-handler CRUD</strong> — a <code style="font-family:var(--mono);font-size:.85em">DataProvider</code>/<code style="font-family:var(--mono);font-size:.85em">DataPersister</code> SPI with a reference Doctrine ORM implementation, each write in one transaction</li>
         <li><strong>Everything JSON:API</strong> — compound <code style="font-family:var(--mono);font-size:.85em">?include</code>, sparse fieldsets, cursor pagination, atomic operations, relationship endpoints</li>
         <li><strong>Validation → 422</strong> — schema constraints become Symfony Validator rules and spec-compliant error documents</li>
-        <li><strong>Live contract</strong> — OpenAPI 3.1 at <code style="font-family:var(--mono);font-size:.85em">/docs.json</code>, Swagger UI or Redoc at <code style="font-family:var(--mono);font-size:.85em">/docs</code>, JSON Schemas at <code style="font-family:var(--mono);font-size:.85em">/schemas.json</code></li>
+        <li><strong>Live contract</strong> — OpenAPI 3.1 at <code style="font-family:var(--mono);font-size:.85em">/docs.json</code> or <code style="font-family:var(--mono);font-size:.85em">/docs.yaml</code>, Swagger UI or Redoc at <code style="font-family:var(--mono);font-size:.85em">/docs</code>, JSON Schemas at <code style="font-family:var(--mono);font-size:.85em">/schemas.json</code></li>
       </ul>
       <div class="pill-row reveal"><span class="pill">Symfony 6.4 – 8.x</span><span class="pill">Doctrine ORM</span><span class="pill">MIT</span></div>
       <p class="sec-links reveal"><a href="https://haddowg.github.io/json-api-symfony/" target="_blank" rel="noopener">Read the docs →</a><a href="https://github.com/haddowg/json-api-symfony" target="_blank" rel="noopener">GitHub →</a></p>
@@ -1165,7 +1166,7 @@ table.compare {
 <span class="c"># the contract, exported for codegen</span>
 <span class="c">$</span> <span class="f">php</span> bin/console json-api:openapi:export <span class="a">--output</span> build/openapi.json
 
-<span class="c"># or clone the repo for the full twelve-type demo</span>
+<span class="c"># or clone the repo for the full eighteen-type demo</span>
 <span class="c">$</span> <span class="f">git</span> clone https://github.com/haddowg/json-api-symfony
 <span class="c">$</span> <span class="f">cd</span> json-api-symfony/examples/music-catalog-symfony <span class="p">&amp;&amp;</span> <span class="f">docker</span> compose up   <span class="c"># → localhost:8080/albums · /docs</span></code></pre>
       </div>
@@ -1192,7 +1193,7 @@ table.compare {
         <li><strong>Self-registering routes</strong> — discovered from <code style="font-family:var(--mono);font-size:.85em">app/JsonApi</code>, one route per type × operation, <code style="font-family:var(--mono);font-size:.85em">route:cache</code>-safe</li>
         <li><strong>Always-on validation → 422</strong> — core constraints become real Laravel rules with localisable messages and <code style="font-family:var(--mono);font-size:.85em">source.pointer</code></li>
         <li><strong>Policy authorisation</strong> — the model's Gate policy, per-operation ability overrides, or a dedicated API-policy class</li>
-        <li><strong>Live OpenAPI + artisan exports</strong> — 3.1 at <code style="font-family:var(--mono);font-size:.85em">/docs.json</code>, Swagger UI or Redoc at <code style="font-family:var(--mono);font-size:.85em">/docs</code>, plus <code style="font-family:var(--mono);font-size:.85em">jsonapi:openapi:export</code></li>
+        <li><strong>Live OpenAPI + artisan exports</strong> — 3.1 at <code style="font-family:var(--mono);font-size:.85em">/docs.json</code> or <code style="font-family:var(--mono);font-size:.85em">/docs.yaml</code>, Swagger UI or Redoc at <code style="font-family:var(--mono);font-size:.85em">/docs</code>, plus <code style="font-family:var(--mono);font-size:.85em">jsonapi:openapi:export</code></li>
       </ul>
       <div class="pill-row reveal"><span class="pill">Laravel 12 – 13</span><span class="pill">Eloquent</span><span class="pill">PHP 8.3–8.5</span><span class="pill">MIT</span></div>
       <p class="sec-links reveal"><a href="https://haddowg.github.io/json-api-laravel/" target="_blank" rel="noopener">Read the docs →</a><a href="https://github.com/haddowg/json-api-laravel" target="_blank" rel="noopener">GitHub →</a></p>
@@ -1226,7 +1227,7 @@ table.compare {
 <span class="c"># the contract, exported for codegen</span>
 <span class="c">$</span> <span class="f">php</span> artisan jsonapi:openapi:export <span class="a">--output</span> build/openapi.json
 
-<span class="c"># or clone the repo for the full twelve-type demo</span>
+<span class="c"># or clone the repo for the full eighteen-type demo</span>
 <span class="c">$</span> <span class="f">git</span> clone https://github.com/haddowg/json-api-laravel
 <span class="c">$</span> <span class="f">cd</span> json-api-laravel <span class="p">&amp;&amp;</span> <span class="f">docker</span> compose up   <span class="c"># → localhost:8080/api/albums · /docs</span></code></pre>
       </div>
@@ -1287,7 +1288,9 @@ table.compare {
         <li><strong>Type-safe compound documents</strong> — requested relations are hydrated in the result type; the rest stay identifiers</li>
         <li><strong>Framework-agnostic runtime</strong> — a tiny fetch-shaped transport seam; no React, no dependencies on your stack</li>
         <li><strong>Typed atomic operations</strong> — an all-or-nothing write batch where later operations reference a resource an earlier one just created, with typed positional results</li>
-        <li><strong>Full surface</strong> — reads, mutations, custom actions, opt-in per-field validation</li>
+        <li><strong>Full surface</strong> — reads, mutations, custom actions, and Zod schemas (<code style="font-family:var(--mono);font-size:.85em">--zod</code>) that check a write's input before it's sent</li>
+        <li><strong>Errors that fit a form</strong> — <code style="font-family:var(--mono);font-size:.85em">fieldErrors()</code> keys a rejected write by your input's field paths, and each error code is typed by the operation that raised it</li>
+        <li><strong>Named types and mocks</strong> — <code style="font-family:var(--mono);font-size:.85em">Resource&lt;'albums', 'artist'&gt;</code> names a read's result, and <code style="font-family:var(--mono);font-size:.85em">mockResource()</code> builds one from plain data for your tests</li>
         <li><strong>No runtime tie to codegen</strong> — generated output is committed to your repo, diffable and versioned</li>
       </ul>
       <div class="pill-row reveal"><span class="pill">Node ≥ 20</span><span class="pill">ESM + CJS</span><span class="pill">MIT</span></div>
@@ -1341,23 +1344,27 @@ table.compare {
     <div>
       <p class="eyebrow reveal">The bindings · @haddowg/json-api-query</p>
       <h2 class="reveal">Your cache,<br><span class="grad-text">normalised.</span></h2>
-      <p class="lede reveal">An opt-in layer over the client for TanStack Query. Option factories — not pre-bound hooks — so one package covers React, Vue, Svelte and Solid over <code style="font-family:var(--mono);font-size:.9em">@tanstack/query-core</code>. And because every resource has a <code style="font-family:var(--mono);font-size:.9em">type:id</code> identity, the cache can be normalised: edit a resource once and every cached query holding it updates.</p>
+      <p class="lede reveal">An opt-in layer over the client for TanStack Query. Option factories — not pre-bound hooks — so one package covers React, Vue, Svelte, Solid and Angular over <code style="font-family:var(--mono);font-size:.9em">@tanstack/query-core</code>. And because every resource has a <code style="font-family:var(--mono);font-size:.9em">type:id</code> identity, the cache can be normalised: edit a resource once and every cached query holding it updates.</p>
       <ul class="feat reveal">
         <li><strong>Option factories</strong> — compose with your own <code style="font-family:var(--mono);font-size:.85em">useQuery</code> / <code style="font-family:var(--mono);font-size:.85em">useMutation</code>, any framework adapter</li>
         <li><strong>Query keys managed for you</strong> — derived from the generated descriptor, collision-free</li>
         <li><strong>Write-through normalisation</strong> — mutations patch every cached document that holds the resource</li>
+        <li><strong>Optimistic updates</strong> — <code style="font-family:var(--mono);font-size:.85em">{ optimistic: true }</code> shows a write on every cached copy before the server answers, and rolls it back if the write fails</li>
+        <li><strong>Infinite lists and instant detail pages</strong> — infinite list reads, normalised page by page, and <code style="font-family:var(--mono);font-size:.85em">withCachedPlaceholder()</code> shows a resource from a cached list while its own read loads</li>
         <li><strong>Strictly optional</strong> — the vanilla client works standalone; add this only if you want it</li>
-        <li><strong>On Angular?</strong> — <a href="#angular" style="color:var(--teal)">the Angular bindings</a> are the signal-native alternative</li>
+        <li><strong>On Angular?</strong> — <code style="font-family:var(--mono);font-size:.85em">@haddowg/json-api-angular/query</code> provides all of this through dependency injection, or use <a href="#angular" style="color:var(--teal)">the signal-native bindings</a> instead</li>
       </ul>
-      <div class="pill-row reveal"><span class="pill">React</span><span class="pill">Vue</span><span class="pill">Svelte</span><span class="pill">Solid</span></div>
+      <div class="pill-row reveal"><span class="pill">React</span><span class="pill">Vue</span><span class="pill">Svelte</span><span class="pill">Solid</span><span class="pill">Angular</span></div>
       <p class="sec-links reveal"><a href="https://haddowg.github.io/json-api-ts/" target="_blank" rel="noopener">Read the docs →</a><a href="https://github.com/haddowg/json-api-ts" target="_blank" rel="noopener">GitHub →</a><a href="https://haddowg.github.io/json-api-ts/spotify-clone/" target="_blank" rel="noopener">Live demo →</a></p>
     </div>
     <div class="code-panel reveal">
       <div class="code-head">queries.ts</div>
-      <pre><code><span class="k">import</span> <span class="p">{</span> <span class="f">createQueryApi</span><span class="p">,</span> <span class="f">createMutationApi</span><span class="p">,</span> <span class="f">installNormalization</span> <span class="p">}</span>
-  <span class="k">from</span> <span class="s">'@haddowg/json-api-query'</span>
+      <pre><code><span class="k">import</span> <span class="p">{</span> <span class="f">createQueryApi</span><span class="p">,</span> <span class="f">createMutationApi</span><span class="p">,</span> <span class="f">installNormalization</span><span class="p">,</span>
+  <span class="t">JsonApiMutationCache</span> <span class="p">}</span> <span class="k">from</span> <span class="s">'@haddowg/json-api-query'</span>
 <span class="k">import</span> <span class="p">{</span> <span class="f">createClient</span><span class="p">,</span> <span class="v">resourceMap</span> <span class="p">}</span> <span class="k">from</span> <span class="s">'./api/music.gen'</span>
 
+<span class="k">const</span> <span class="v">client</span> <span class="p">=</span> <span class="f">createClient</span><span class="p">({</span> <span class="a">baseUrl</span><span class="p">:</span> <span class="s">'https://music.example'</span> <span class="p">})</span>
+<span class="k">const</span> <span class="v">queryClient</span> <span class="p">=</span> <span class="k">new</span> <span class="t">QueryClient</span><span class="p">({</span> <span class="a">mutationCache</span><span class="p">:</span> <span class="k">new</span> <span class="t">JsonApiMutationCache</span><span class="p">() })</span>
 <span class="f">installNormalization</span><span class="p">(</span><span class="v">queryClient</span><span class="p">,</span> <span class="v">resourceMap</span><span class="p">)</span> <span class="c">// type:id write-through</span>
 
 <span class="k">const</span> <span class="v">reads</span>  <span class="p">=</span> <span class="f">createQueryApi</span><span class="p">(</span><span class="v">client</span><span class="p">)</span>
@@ -1368,8 +1375,11 @@ table.compare {
   <span class="v">reads</span><span class="p">.</span><span class="v">albums</span><span class="p">.</span><span class="f">list</span><span class="p">({</span> <span class="a">include</span><span class="p">:</span> <span class="p">[</span><span class="s">'artist'</span><span class="p">]</span> <span class="p">})</span>
 <span class="p">)</span>
 
-<span class="c">// edit once — every cached query holding albums:1 updates</span>
-<span class="k">const</span> <span class="v">rename</span> <span class="p">=</span> <span class="f">useMutation</span><span class="p">(</span><span class="v">writes</span><span class="p">.</span><span class="v">albums</span><span class="p">.</span><span class="f">update</span><span class="p">())</span></code></pre>
+<span class="c">// edit once — every cached query holding albums:1 updates,</span>
+<span class="c">// before the server answers</span>
+<span class="k">const</span> <span class="v">rename</span> <span class="p">=</span> <span class="f">useMutation</span><span class="p">(</span>
+  <span class="v">writes</span><span class="p">.</span><span class="v">albums</span><span class="p">.</span><span class="f">id</span><span class="p">(</span><span class="s">'1'</span><span class="p">).</span><span class="f">update</span><span class="p">({</span> <span class="a">optimistic</span><span class="p">:</span> <span class="k">true</span> <span class="p">})</span>
+<span class="p">)</span></code></pre>
     </div>
   </div>
 </section>
@@ -1380,13 +1390,15 @@ table.compare {
     <div>
       <p class="eyebrow reveal">The Angular bindings · @haddowg/json-api-angular</p>
       <h2 class="reveal">Angular,<br><span class="grad-text">signal-native.</span></h2>
-      <p class="lede reveal">Building in Angular? Reach for these instead of the TanStack layer. The generated client goes into dependency injection and sends through Angular’s own <code style="font-family:var(--mono);font-size:.9em">HttpClient</code>, so your interceptors run on every request. Reads become signals through Angular’s <code style="font-family:var(--mono);font-size:.9em">resource()</code>, and writes get a small signal-based mutation handle.</p>
+      <p class="lede reveal">Building in Angular? The generated client goes into dependency injection and sends through Angular’s own <code style="font-family:var(--mono);font-size:.9em">HttpClient</code>, so your interceptors run on every request. Reads become signals through Angular’s <code style="font-family:var(--mono);font-size:.9em">resource()</code>, and writes get a small signal-based mutation handle.</p>
       <ul class="feat reveal">
         <li><strong>Provided, not constructed</strong> — <code style="font-family:var(--mono);font-size:.85em">provideJsonApiClient()</code>, typed everywhere through one module augmentation; tokens for a second server</li>
         <li><strong>Your interceptors apply</strong> — auth, retries and logging run on every JSON:API call</li>
         <li><strong>Reads as signals</strong> — a resource re-reads when its params change and cancels the read in flight</li>
         <li><strong>Signal-based mutations</strong> — <code style="font-family:var(--mono);font-size:.85em">isPending()</code>, <code style="font-family:var(--mono);font-size:.85em">error()</code> and a typed <code style="font-family:var(--mono);font-size:.85em">jsonApiError()</code> track the latest write</li>
         <li><strong>Pagination helpers</strong> — <code style="font-family:var(--mono);font-size:.85em">nextPage</code>, <code style="font-family:var(--mono);font-size:.85em">prevPage</code> and <code style="font-family:var(--mono);font-size:.85em">loadAll</code> follow the collection’s links</li>
+        <li><strong>Server errors on your form</strong> — <code style="font-family:var(--mono);font-size:.85em">applyServerErrors()</code> puts each rejected field on the Reactive Form control its path names</li>
+        <li><strong>Or TanStack Query</strong> — <code style="font-family:var(--mono);font-size:.85em">@haddowg/json-api-angular/query</code> sets up the client, the <code style="font-family:var(--mono);font-size:.85em">QueryClient</code> and the factories for <code style="font-family:var(--mono);font-size:.85em">injectQuery</code></li>
       </ul>
       <div class="pill-row reveal"><span class="pill">Angular 20 · 21 · 22</span><span class="pill">Signals</span><span class="pill">HttpClient</span></div>
       <p class="sec-links reveal"><a href="https://haddowg.github.io/json-api-ts/angular/" target="_blank" rel="noopener">Read the docs →</a><a href="https://github.com/haddowg/json-api-ts/tree/main/packages/angular" target="_blank" rel="noopener">GitHub →</a></p>

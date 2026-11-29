@@ -1112,7 +1112,7 @@ table.compare {
     <div>
       <p class="eyebrow reveal">One class, the whole surface</p>
       <h2 class="reveal">Declare it <span class="grad-text">once.</span></h2>
-      <p class="lede reveal">Everything on the rest of this page — every request, every response — is served by this one resource class. You declare a type's fields, which are sortable, and its relationships; the library parses each request, validates it, loads the data and shapes the spec-compliant response. No controllers, no per-endpoint serializers.</p>
+      <p class="lede reveal">Everything on the rest of this page — every request, every response — is served by this one resource class. You declare a type's fields, which of them sort, its filters and its relationships; the library parses each request, validates it, loads the data and shapes the spec-compliant response. No controllers, no per-endpoint serializers.</p>
       <ul class="feat reveal">
         <li><strong>Fields</strong> — typed attributes with validation (<code style="font-family:var(--mono);font-size:.85em">required</code>, <code style="font-family:var(--mono);font-size:.85em">maxLength</code>, …) baked in</li>
         <li><strong>Relationships</strong> — <code style="font-family:var(--mono);font-size:.85em">BelongsTo</code>, <code style="font-family:var(--mono);font-size:.85em">HasMany</code>, countable and paginable</li>
@@ -1130,10 +1130,20 @@ table.compare {
         <span class="k">return</span> <span class="p">[</span>
             <span class="t">Id</span><span class="p">::</span><span class="f">make</span><span class="p">(),</span>
             <span class="t">Str</span><span class="p">::</span><span class="f">make</span><span class="p">(</span><span class="s">'title'</span><span class="p">)-&gt;</span><span class="f">required</span><span class="p">()-&gt;</span><span class="f">sortable</span><span class="p">(),</span>
-            <span class="t">Str</span><span class="p">::</span><span class="f">make</span><span class="p">(</span><span class="s">'status'</span><span class="p">)-&gt;</span><span class="f">sortable</span><span class="p">(),</span>
-            <span class="t">DateTime</span><span class="p">::</span><span class="f">make</span><span class="p">(</span><span class="s">'releasedAt'</span><span class="p">)-&gt;</span><span class="f">sortable</span><span class="p">(),</span>
+            <span class="t">Str</span><span class="p">::</span><span class="f">make</span><span class="p">(</span><span class="s">'status'</span><span class="p">)-&gt;</span><span class="f">enum</span><span class="p">(</span><span class="t">AlbumStatus</span><span class="p">::</span><span class="k">class</span><span class="p">)-&gt;</span><span class="f">sortable</span><span class="p">(),</span>
+            <span class="t">Date</span><span class="p">::</span><span class="f">make</span><span class="p">(</span><span class="s">'releasedAt'</span><span class="p">)-&gt;</span><span class="f">sortable</span><span class="p">(),</span>
             <span class="t">BelongsTo</span><span class="p">::</span><span class="f">make</span><span class="p">(</span><span class="s">'artist'</span><span class="p">,</span> <span class="s">'artists'</span><span class="p">),</span>
-            <span class="t">HasMany</span><span class="p">::</span><span class="f">make</span><span class="p">(</span><span class="s">'tracks'</span><span class="p">,</span> <span class="s">'tracks'</span><span class="p">)-&gt;</span><span class="f">countable</span><span class="p">(),</span>
+            <span class="t">HasMany</span><span class="p">::</span><span class="f">make</span><span class="p">(</span><span class="s">'tracks'</span><span class="p">,</span> <span class="s">'tracks'</span><span class="p">)</span>
+                <span class="p">-&gt;</span><span class="f">countable</span><span class="p">()</span>
+                <span class="p">-&gt;</span><span class="f">paginate</span><span class="p">(</span><span class="t">PagePaginator</span><span class="p">::</span><span class="f">make</span><span class="p">()-&gt;</span><span class="f">withCount</span><span class="p">()),</span>
+        <span class="p">];</span>
+    <span class="p">}</span>
+
+    <span class="k">public function</span> <span class="f">filters</span><span class="p">():</span> <span class="t">array</span>
+    <span class="p">{</span>
+        <span class="k">return</span> <span class="p">[</span>
+            <span class="t">Contains</span><span class="p">::</span><span class="f">make</span><span class="p">(</span><span class="s">'title'</span><span class="p">),</span>
+            <span class="t">Where</span><span class="p">::</span><span class="f">make</span><span class="p">(</span><span class="s">'status'</span><span class="p">)-&gt;</span><span class="f">enum</span><span class="p">(</span><span class="t">AlbumStatus</span><span class="p">::</span><span class="k">class</span><span class="p">),</span>
         <span class="p">];</span>
     <span class="p">}</span>
 <span class="p">}</span>
@@ -1171,7 +1181,7 @@ table.compare {
     <span class="p">},</span>
     <span class="a">"relationships"</span><span class="p">: {</span>
       <span class="a">"artist"</span><span class="p">: {</span> <span class="a">"data"</span><span class="p">: {</span> <span class="a">"type"</span><span class="p">:</span> <span class="s">"artists"</span><span class="p">,</span> <span class="a">"id"</span><span class="p">:</span> <span class="s">"9"</span> <span class="p">} },</span>
-      <span class="a">"tracks"</span><span class="p">: {</span> <span class="a">"links"</span><span class="p">: {</span> <span class="a">"related"</span><span class="p">:</span> <span class="s">"/albums/1/tracks"</span> <span class="p">},</span> <span class="a">"meta"</span><span class="p">: {</span> <span class="a">"count"</span><span class="p">:</span> <span class="n">12</span> <span class="p">} }</span>
+      <span class="a">"tracks"</span><span class="p">: {</span> <span class="a">"links"</span><span class="p">: {</span> <span class="a">"related"</span><span class="p">:</span> <span class="s">"/albums/1/tracks"</span> <span class="p">} }</span>
     <span class="p">},</span>
     <span class="a">"links"</span><span class="p">: {</span> <span class="a">"self"</span><span class="p">:</span> <span class="s">"/albums/1"</span> <span class="p">}</span>
   <span class="p">}</span>
@@ -1186,8 +1196,8 @@ table.compare {
   <span class="a">type</span><span class="p">:</span> <span class="s">'albums'</span>
   <span class="a">id</span><span class="p">:</span> <span class="t">string</span>
   <span class="a">title</span><span class="p">:</span> <span class="t">string</span>
-  <span class="a">status</span><span class="p">:</span> <span class="t">AlbumStatus</span>                        <span class="c">// 'draft' | 'released'</span>
-  <span class="a">releasedAt</span><span class="p">:</span> <span class="t">string</span>
+  <span class="a">status</span><span class="p">:</span> <span class="t">AlbumStatus</span> <span class="p">|</span> <span class="t">null</span>                 <span class="c">// 'draft' | 'released'</span>
+  <span class="a">releasedAt</span><span class="p">:</span> <span class="t">string</span> <span class="p">|</span> <span class="t">null</span>                  <span class="c">// optional on create, so null on read</span>
   <span class="a">artist</span><span class="p">:</span> <span class="t">Identifier</span><span class="p">&lt;</span><span class="s">'artists'</span><span class="p">&gt; |</span> <span class="t">null</span>      <span class="c">// not included → an identifier</span>
   <span class="a">tracks</span><span class="p">:</span> <span class="t">Collection</span><span class="p">&lt;</span><span class="t">Identifier</span><span class="p">&lt;</span><span class="s">'tracks'</span><span class="p">&gt;&gt;</span>  <span class="c">// not included → identifiers</span>
 <span class="p">}</span>
@@ -1228,7 +1238,7 @@ table.compare {
       <span class="p">},</span>
       <span class="a">"relationships"</span><span class="p">: {</span>
         <span class="a">"artist"</span><span class="p">: {</span> <span class="a">"data"</span><span class="p">: {</span> <span class="a">"type"</span><span class="p">:</span> <span class="s">"artists"</span><span class="p">,</span> <span class="a">"id"</span><span class="p">:</span> <span class="s">"9"</span> <span class="p">} },</span>
-        <span class="a">"tracks"</span><span class="p">: {</span> <span class="a">"links"</span><span class="p">: {</span> <span class="a">"related"</span><span class="p">:</span> <span class="s">"/albums/1/tracks"</span> <span class="p">},</span> <span class="a">"meta"</span><span class="p">: {</span> <span class="a">"count"</span><span class="p">:</span> <span class="n">12</span> <span class="p">} }</span>
+        <span class="a">"tracks"</span><span class="p">: {</span> <span class="a">"links"</span><span class="p">: {</span> <span class="a">"related"</span><span class="p">:</span> <span class="s">"/albums/1/tracks"</span> <span class="p">} }</span>
       <span class="p">}</span>
     <span class="p">},</span>
     <span class="p">{</span>
@@ -1241,12 +1251,12 @@ table.compare {
       <span class="p">},</span>
       <span class="a">"relationships"</span><span class="p">: {</span>
         <span class="a">"artist"</span><span class="p">: {</span> <span class="a">"data"</span><span class="p">: {</span> <span class="a">"type"</span><span class="p">:</span> <span class="s">"artists"</span><span class="p">,</span> <span class="a">"id"</span><span class="p">:</span> <span class="s">"9"</span> <span class="p">} },</span>
-        <span class="a">"tracks"</span><span class="p">: {</span> <span class="a">"links"</span><span class="p">: {</span> <span class="a">"related"</span><span class="p">:</span> <span class="s">"/albums/7/tracks"</span> <span class="p">},</span> <span class="a">"meta"</span><span class="p">: {</span> <span class="a">"count"</span><span class="p">:</span> <span class="n">10</span> <span class="p">} }</span>
+        <span class="a">"tracks"</span><span class="p">: {</span> <span class="a">"links"</span><span class="p">: {</span> <span class="a">"related"</span><span class="p">:</span> <span class="s">"/albums/7/tracks"</span> <span class="p">} }</span>
       <span class="p">}</span>
     <span class="p">}</span>
   <span class="p">],</span>
-  <span class="a">"links"</span><span class="p">: {</span> <span class="a">"self"</span><span class="p">:</span> <span class="s">"/albums"</span><span class="p">,</span> <span class="a">"next"</span><span class="p">:</span> <span class="s">"/albums?page[number]=2"</span> <span class="p">},</span>
-  <span class="a">"meta"</span><span class="p">: {</span> <span class="a">"page"</span><span class="p">: {</span> <span class="a">"total"</span><span class="p">:</span> <span class="n">42</span> <span class="p">} }</span>
+  <span class="a">"links"</span><span class="p">: {</span> <span class="a">"self"</span><span class="p">:</span> <span class="s">"/albums"</span><span class="p">,</span> <span class="a">"next"</span><span class="p">:</span> <span class="s">"/albums?page[number]=2&amp;page[size]=10"</span> <span class="p">},</span>
+  <span class="a">"meta"</span><span class="p">: {</span> <span class="a">"page"</span><span class="p">: {</span> <span class="a">"currentPage"</span><span class="p">:</span> <span class="n">1</span><span class="p">,</span> <span class="a">"perPage"</span><span class="p">:</span> <span class="n">10</span> <span class="p">} }</span>
 <span class="p">}</span></code></pre>
       </div>
       <div class="tabpane" data-pane="ts" hidden>
@@ -1264,7 +1274,7 @@ table.compare {
 <span class="k">const</span> <span class="v">page</span><span class="p">:</span> <span class="t">Collection</span><span class="p">&lt;</span><span class="t">Album</span><span class="p">&gt; =</span> <span class="v">albums</span>
 <span class="v">albums</span><span class="p">[</span><span class="n">0</span><span class="p">].</span><span class="v">title</span>       <span class="c">// typed — map / filter / find all work</span>
 <span class="v">albums</span><span class="p">.</span><span class="v">$page</span><span class="p">.</span><span class="v">kind</span>     <span class="c">// 'page'</span>
-<span class="k">await</span> <span class="v">albums</span><span class="p">.</span><span class="v">$next</span><span class="p">?.()</span> <span class="c">// → the next Collection&lt;Album&gt;, if the server linked one</span></code></pre>
+<span class="k">await</span> <span class="v">albums</span><span class="p">.</span><span class="v">$next</span><span class="p">()</span> <span class="c">// the next Collection&lt;Album&gt;, or undefined on the last page</span></code></pre>
       </div>
     </div>
   </div>
@@ -1315,7 +1325,7 @@ table.compare {
 <span class="k">type</span> <span class="t">AlbumSort</span> <span class="p">=</span>
   <span class="s">'title'</span> <span class="p">|</span> <span class="s">'-title'</span> <span class="p">|</span> <span class="s">'releasedAt'</span> <span class="p">|</span> <span class="s">'-releasedAt'</span> <span class="p">|</span> <span class="s">'status'</span> <span class="p">|</span> <span class="s">'-status'</span>
 <span class="k">type</span> <span class="t">AlbumFilterKey</span> <span class="p">=</span>
-  <span class="s">'title'</span> <span class="p">|</span> <span class="s">'q'</span> <span class="p">|</span> <span class="s">'rating'</span> <span class="p">|</span> <span class="s">'releasedAt'</span> <span class="p">|</span> <span class="s">'artist.name'</span> <span class="p">|</span> <span class="s">'tracks'</span>
+  <span class="s">'title'</span> <span class="p">|</span> <span class="s">'status'</span>
 
 <span class="c">// sort: 'plays'           → compile error (not an AlbumSort)</span>
 <span class="c">// filter: { colour: '…' } → compile error (not an AlbumFilterKey)</span></code></pre>
@@ -1347,7 +1357,7 @@ table.compare {
     <span class="a">"attributes"</span><span class="p">: {</span> <span class="a">"title"</span><span class="p">:</span> <span class="s">"OK Computer"</span> <span class="p">},</span>
     <span class="a">"relationships"</span><span class="p">: {</span>
       <span class="a">"artist"</span><span class="p">: {</span> <span class="a">"data"</span><span class="p">: {</span> <span class="a">"type"</span><span class="p">:</span> <span class="s">"artists"</span><span class="p">,</span> <span class="a">"id"</span><span class="p">:</span> <span class="s">"9"</span> <span class="p">} },</span>
-      <span class="a">"tracks"</span><span class="p">: {</span> <span class="a">"data"</span><span class="p">: [{</span> <span class="a">"type"</span><span class="p">:</span> <span class="s">"tracks"</span><span class="p">,</span> <span class="a">"id"</span><span class="p">:</span> <span class="s">"31"</span> <span class="p">},</span> <span class="p">{</span> <span class="a">"type"</span><span class="p">:</span> <span class="s">"tracks"</span><span class="p">,</span> <span class="a">"id"</span><span class="p">:</span> <span class="s">"32"</span> <span class="p">}] }</span>
+      <span class="a">"tracks"</span><span class="p">: {</span> <span class="a">"data"</span><span class="p">: [{</span> <span class="a">"type"</span><span class="p">:</span> <span class="s">"tracks"</span><span class="p">,</span> <span class="a">"id"</span><span class="p">:</span> <span class="s">"31"</span> <span class="p">},</span> <span class="p">{</span> <span class="a">"type"</span><span class="p">:</span> <span class="s">"tracks"</span><span class="p">,</span> <span class="a">"id"</span><span class="p">:</span> <span class="s">"32"</span> <span class="p">}],</span> <span class="a">"meta"</span><span class="p">: {</span> <span class="a">"total"</span><span class="p">:</span> <span class="n">12</span> <span class="p">} }</span>
     <span class="p">}</span>
   <span class="p">},</span>
   <span class="a">"included"</span><span class="p">: [</span>
@@ -1372,6 +1382,7 @@ table.compare {
 <span class="v">album</span><span class="p">.</span><span class="v">artist</span><span class="p">?.</span><span class="v">name</span>     <span class="c">// 'Radiohead' — hydrated, no cast</span>
 <span class="v">album</span><span class="p">.</span><span class="v">tracks</span><span class="p">[</span><span class="n">0</span><span class="p">].</span><span class="v">title</span>  <span class="c">// 'Airbag'</span>
 <span class="v">album</span><span class="p">.</span><span class="v">tracks</span><span class="p">.</span><span class="v">$page</span>     <span class="c">// the tracks relation is itself paginated</span>
+<span class="v">album</span><span class="p">.</span><span class="v">tracks</span><span class="p">.</span><span class="v">$count</span>    <span class="c">// 12 — the relationship's meta.total, though the page holds two</span>
 
 <span class="c">// hydration is one hop deep: album.tracks[0].album stays an</span>
 <span class="c">// identifier — include the dotted path 'tracks.album' to widen it too.</span></code></pre>
@@ -1423,7 +1434,7 @@ table.compare {
   <span class="a">type</span><span class="p">:</span> <span class="s">'albums'</span>
   <span class="a">id</span><span class="p">:</span> <span class="t">string</span>
   <span class="a">title</span><span class="p">:</span> <span class="t">string</span>
-  <span class="a">status</span><span class="p">:</span> <span class="t">AlbumStatus</span>
+  <span class="a">status</span><span class="p">:</span> <span class="t">AlbumStatus</span> <span class="p">|</span> <span class="t">null</span>
   <span class="c">// releasedAt        — absent (not requested)</span>
   <span class="c">// artist, tracks    — absent (relations are fieldset members too)</span>
 <span class="p">}</span>
@@ -1480,8 +1491,8 @@ table.compare {
 <span class="k">await</span> <span class="v">client</span><span class="p">.</span><span class="v">albums</span><span class="p">.</span><span class="f">id</span><span class="p">(</span><span class="s">'10'</span><span class="p">).</span><span class="f">update</span><span class="p">({</span> <span class="a">title</span><span class="p">:</span> <span class="s">'OK Computer (Remaster)'</span> <span class="p">})</span> <span class="c">// Partial&lt;…&gt;</span>
 <span class="k">await</span> <span class="v">client</span><span class="p">.</span><span class="v">albums</span><span class="p">.</span><span class="f">id</span><span class="p">(</span><span class="s">'10'</span><span class="p">).</span><span class="f">delete</span><span class="p">()</span>                                <span class="c">// Promise&lt;void&gt;</span>
 
-<span class="c">// a rejected write throws a typed JsonApiError, remapped to your input keys:</span>
-<span class="c">//   error.byPath()['title']?.[0]?.detail   // 'must not be blank'</span></code></pre>
+<span class="c">// a rejected write throws a typed JsonApiError; fieldErrors() keys it by your input:</span>
+<span class="c">//   fieldErrors(error)?.first('title')   // 'This value should not be blank.'</span></code></pre>
       </div>
     </div>
   </div>
